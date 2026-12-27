@@ -1,0 +1,83 @@
+
+name: Bug Report
+description: Report a problem with the learning repository.
+title: "[BUG]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a problem.
+        Provide enough information for someone to reproduce and investigate it.
+
+  - type: input
+    id: location
+    attributes:
+      label: Affected location
+      description: Provide the file path, phase, week, or GitHub workflow.
+      placeholder: "Example: 03-frontend-engineering/week-018-html-and-semantic-markup/"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Problem category
+      options:
+        - Incorrect learning content
+        - Broken link or reference
+        - Missing file or directory
+        - Incorrect directory structure
+        - Script or automation failure
+        - GitHub Actions workflow failure
+        - Typographical or formatting error
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the problem
+      description: Explain what is wrong.
+      placeholder: Describe the issue clearly.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Explain how someone can reproduce the problem.
+      placeholder: |
+        1. Open the affected file.
+        2. Follow the relevant instructions.
+        3. Observe the problem.
+    validations:
+      required: false
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: Explain what should happen instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Include error messages, screenshots, or relevant logs.
+      placeholder: Paste relevant information here.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmation
+      options:
+        - label: I checked that this issue has not already been reported.
+          required: true
+        - label: I have not included passwords, API keys, or other secrets.
+          required: true

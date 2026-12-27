@@ -1,0 +1,55 @@
+
+name: Curriculum Structure Validation
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: structure-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-phases:
+    name: Validate Learning Phases
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate phase directories
+        run: |
+          python scripts/validation/validate-phase-folders.py
+
+  validate-weeks:
+    name: Validate Weekly Directories
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate weekly directories
+        run: |
+          python scripts/validation/validate-week-folders.py

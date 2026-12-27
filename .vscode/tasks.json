@@ -1,0 +1,118 @@
+
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Setup: Check Prerequisites",
+      "type": "process",
+      "command": "python",
+      "args": [
+        "scripts/setup/check-prerequisites.py"
+      ],
+      "problemMatcher": [],
+      "group": "build"
+    },
+    {
+      "label": "Setup: Create Python Environment",
+      "type": "process",
+      "command": "python",
+      "args": [
+        "scripts/setup/setup-environment.py"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Validation: Repository Foundation",
+      "type": "process",
+      "command": "python",
+      "args": [
+        "scripts/validation/validate-repository.py"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Validation: Phase Directories",
+      "type": "process",
+      "command": "python",
+      "args": [
+        "scripts/validation/validate-phase-folders.py"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Validation: Weekly Directories",
+      "type": "process",
+      "command": "python",
+      "args": [
+        "scripts/validation/validate-week-folders.py"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Validation: Local Markdown Links",
+      "type": "process",
+      "command": "python",
+      "args": [
+        "scripts/validation/check-broken-links.py"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Validation: Empty Files and Placeholders",
+      "type": "process",
+      "command": "python",
+      "args": [
+        "scripts/validation/check-empty-placeholders.py"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Validation: All Repository Checks",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "Validation: Repository Foundation",
+        "Validation: Phase Directories",
+        "Validation: Weekly Directories",
+        "Validation: Local Markdown Links",
+        "Validation: Empty Files and Placeholders"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Utility: Count Learning Hours",
+      "type": "process",
+      "command": "python",
+      "args": [
+        "scripts/utilities/count-learning-hours.py"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Utility: List Standalone Projects",
+      "type": "process",
+      "command": "python",
+      "args": [
+        "scripts/utilities/list-projects.py"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Utility: Generate Repository Tree",
+      "type": "process",
+      "command": "python",
+      "args": [
+        "scripts/utilities/generate-repository-tree.py"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Automation: Generate Learning Report",
+      "type": "process",
+      "command": "python",
+      "args": [
+        "scripts/automation/generate-learning-report.py"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

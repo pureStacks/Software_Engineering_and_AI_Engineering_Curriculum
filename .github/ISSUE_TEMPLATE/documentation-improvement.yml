@@ -1,0 +1,71 @@
+
+name: Documentation Improvement
+description: Suggest an improvement to learning or technical documentation.
+title: "[DOCS]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to suggest corrections, clarifications,
+        improvements, or additions to the repository documentation.
+
+  - type: input
+    id: location
+    attributes:
+      label: Affected document
+      description: Provide the path to the relevant file.
+      placeholder: "Example: 02-programming-and-cs/week-006-programming-fundamentals/README.md"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: improvement_type
+    attributes:
+      label: Improvement type
+      options:
+        - Technical correction
+        - Concept clarification
+        - Additional explanation
+        - Code example improvement
+        - Diagram or visual explanation
+        - Reference or citation improvement
+        - Typographical correction
+        - Accessibility or readability improvement
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: current_content
+    attributes:
+      label: Current content or problem
+      description: Explain what needs improvement.
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Proposed improvement
+      description: Explain what should change and why.
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: Supporting references
+      description: Include official documentation, research papers, or reliable sources.
+      placeholder: Add URLs and relevant source details.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: I have checked that this suggestion has not already been submitted.
+          required: true
+        - label: I have provided references where the suggestion makes technical claims.
+          required: false

@@ -1,0 +1,91 @@
+name: Learning Resource Request
+description: Suggest a useful learning resource for the curriculum.
+title: "[RESOURCE]: "
+labels:
+  - learning-resource
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for suggesting a learning resource.
+        Please include enough information for maintainers to evaluate its relevance,
+        quality, and suitability for this repository.
+
+  - type: input
+    id: resource_title
+    attributes:
+      label: Resource title
+      description: Provide the name of the resource.
+      placeholder: "Example: Official Python documentation"
+    validations:
+      required: true
+
+  - type: input
+    id: resource_url
+    attributes:
+      label: Resource URL
+      description: Provide the canonical or official URL.
+      placeholder: "https://example.com/resource"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: resource_type
+    attributes:
+      label: Resource type
+      options:
+        - Official documentation
+        - Course or tutorial
+        - Book or article
+        - Research paper
+        - Video or lecture
+        - Tool or software
+        - Dataset
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: curriculum_location
+    attributes:
+      label: Relevant curriculum location
+      description: Identify the phase, week, topic, or repository area.
+      placeholder: "Example: 08-traditional-machine-learning/week-064-ml-fundamentals/"
+    validations:
+      required: true
+
+  - type: textarea
+    id: relevance
+    attributes:
+      label: Relevance
+      description: Explain how the resource supports the identified topic.
+    validations:
+      required: true
+
+  - type: textarea
+    id: quality
+    attributes:
+      label: Quality and suitability
+      description: Explain why the resource is accurate, accessible, and appropriate.
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional notes
+      description: Include any access limitations, cost, language, or other relevant details.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: I have checked that this resource has not already been requested.
+          required: true
+        - label: I have not included credentials, private URLs, or other secrets.
+          required: true
+        - label: I have verified that the resource URL is publicly accessible.
+          required: true
